@@ -86,14 +86,14 @@ relationships in the dataset.
 
 ### Loan Approval Distribution
 
-![Loan Approval Distribution](images/loan-approval-distribution.png)
+![Loan Approval Distribution](images/loan-approval-distribution)
 
 The dataset contains both approved and rejected applications, with more
 approved applications than rejected applications.
 
 ### CIBIL Score and Loan Approval
 
-![CIBIL Score vs Loan Approval](images/cibil-score-vs-loan-approval.png)
+![CIBIL Score vs Loan Approval](images/cibil-score-vs-loan-approval)
 
 CIBIL score showed the strongest relationship with loan approval.
 Its correlation with loan status was approximately 0.77.
@@ -103,7 +103,7 @@ applicants.
 
 ### Annual Income and Loan Approval
 
-![Annual Income vs Loan Approval](images/annual-income-vs-loan-approval.png)
+![Annual Income vs Loan Approval](images/annual-income-vs-loan-approval)
 
 Annual income showed very little direct linear relationship with loan
 approval in this dataset.
@@ -165,15 +165,15 @@ It returns:
 
 ### Application Interface
 
-![Loan Lens Application](images/application-ui.png)
+![Loan Lens Application](images/application-ui)
 
 ### Approved Prediction Example
 
-![Approved Prediction](images/approved-prediction.png)
+![Approved Prediction](images/approved-prediction)
 
 ### Rejected Prediction Example
 
-![Rejected Prediction](images/rejected-prediction.png)
+![Rejected Prediction](images/rejected-prediction)
 
 ## Project Structure
 

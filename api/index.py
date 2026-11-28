@@ -1,26 +1,42 @@
 
+import logging
+from pathlib import Path
+
+import joblib
+import pandas as pd
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
-from pathlib import Path
-import joblib
-import pandas as pd
+
+# ============================================================
+# LOGGING CONFIGURATION
+# ============================================================
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # ============================================================
 # ENVIRONMENT SETUP
 # ============================================================
 
-app = FastAPI()
+app = FastAPI(
+    title="Loan Lens API",
+    description="ML-powered Loan Approval Prediction",
+    version="1.0.0"
+)
 
 # Get the project root directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# CORS Configuration
+# ============================================================
+# CORS CONFIGURATION
+# ============================================================
+
 origins = [
     "https://loan-lens-sage.vercel.app",
     "https://loan-lens-0jbw.onrender.com",
-    "https://loan-lens-vkb3.onrender.com"
+    "https://loan-lens-vkb3.onrender.com",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:5500",
@@ -31,7 +47,7 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -40,23 +56,25 @@ app.add_middleware(
 # LOAD TRAINED MODEL AND SCALER
 # ============================================================
 
+logger.info("Loading ML model and scaler...")
+
 try:
     model_path = BASE_DIR / "models" / "logistic_regression_model.pkl"
     scaler_path = BASE_DIR / "models" / "scaler.pkl"
 
     if not model_path.exists():
-        raise FileNotFoundError(f"Model not found at {model_path}")
+        raise FileNotFoundError(f"Model not found: {model_path}")
 
     if not scaler_path.exists():
-        raise FileNotFoundError(f"Scaler not found at {scaler_path}")
+        raise FileNotFoundError(f"Scaler not found: {scaler_path}")
 
-    model = joblib.load(str(model_path))
-    scaler = joblib.load(str(scaler_path))
+    model = joblib.load(model_path)
+    scaler = joblib.load(scaler_path)
 
-    print("✓ Model and scaler loaded successfully")
+    logger.info("Model and scaler loaded successfully")
 
 except Exception as e:
-    print(f"✗ Error loading model: {e}")
+    logger.exception("Error loading model")
     model = None
     scaler = None
 
@@ -104,6 +122,8 @@ def serve_frontend():
     index_path = BASE_DIR / "index.html"
 
     if not index_path.exists():
+        logger.error("Frontend index.html not found")
+
         return {
             "status": "error",
             "message": "Frontend index.html not found"
@@ -116,13 +136,13 @@ def serve_frontend():
 # ============================================================
 
 @app.post("/api/predict")
-def predict_loan(data: LoanApplication):
+async def predict_loan(data: LoanApplication):
     """
     Predict loan approval based on applicant information.
     """
 
     try:
-        print("Received prediction request:", data.dict())
+        logger.info("Received loan prediction request")
 
         # Check if model is loaded
         if model is None or scaler is None:
@@ -163,7 +183,6 @@ def predict_loan(data: LoanApplication):
         applicant_scaled = scaler.transform(applicant)
 
         # Make prediction
-        prediction = model.predict(applicant_scaled)[0]
         probabilities = model.predict_proba(applicant_scaled)[0]
 
         approval_probability = probabilities[1] * 100
@@ -176,6 +195,8 @@ def predict_loan(data: LoanApplication):
             else "Rejected"
         )
 
+        logger.info(f"Prediction completed: {status}")
+
         return {
             "status": "success",
             "prediction": status,
@@ -186,7 +207,7 @@ def predict_loan(data: LoanApplication):
         }
 
     except Exception as e:
-        print(f"Prediction error: {e}")
+        logger.exception("Prediction error")
 
         return {
             "status": "error",
@@ -195,11 +216,11 @@ def predict_loan(data: LoanApplication):
         }
 
 # ============================================================
-# HEALTH CHECK ENDPOINTS
+# HEALTH CHECK ENDPOINT
 # ============================================================
 
 @app.get("/health")
-def health():
+async def health():
     """
     Check API and model status.
     """
@@ -210,3 +231,14 @@ def health():
         "model_loaded": model is not None and scaler is not None
     }
 
+# ============================================================
+# API ROOT INFORMATION
+# ============================================================
+
+@app.get("/api")
+async def api_info():
+    return {
+        "message": "Loan Lens API is running",
+        "prediction_endpoint": "/api/predict",
+        "method": "POST"
+    }

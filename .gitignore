@@ -1,44 +1,71 @@
+
+# ==========================================
 # Python cache files
+# ==========================================
 __pycache__/
 *.py[cod]
 *.pyo
 
+# ==========================================
 # Virtual environments
+# ==========================================
 .venv/
 venv/
+env/
 
+# ==========================================
 # Jupyter Notebook temporary files
+# ==========================================
 .ipynb_checkpoints/
 
-# macOS metadata files
+# ==========================================
+# macOS system files
+# ==========================================
 .DS_Store
+.AppleDouble
+.LSOverride
 ._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
 
+# ==========================================
 # Environment variables and secrets
+# ==========================================
 .env
 .env.*
 !.env.example
 
+# ==========================================
 # Vercel deployment cache
+# ==========================================
 .vercel/
 
+# ==========================================
 # Temporary files and logs
+# ==========================================
 *.log
 *.tmp
 
-# Backup and documentation files
+# ==========================================
+# Backup files
+# ==========================================
 *.backup
 *.bak
+
+# ==========================================
+# Documentation and deployment notes
+# ==========================================
 BUG_REPORT_AND_FIXES.md
 _BUG_REPORT_AND_FIXES.md
 QUICK_FIX_SUMMARY.md
 _QUICK_FIX_SUMMARY.md
 _README_FIXES.md
 DEPLOYMENT_GUIDE.md
-.env.local
-DEPLOY_TO_RENDER.md
-.gitignore
 FRONTEND_TEST_CASES.md
-.gitignore
+DEPLOY_TO_RENDER.md
 RENDER_DEPLOYMENT.md
 DEPLOYMENT_FIX.md

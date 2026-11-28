@@ -1,9 +1,21 @@
+# Python
 __pycache__/
-.ipynb_checkpoints/
-.DS_Store
 *.pyc
-.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# macOS files
+.DS_Store
+._*
+
+# Virtual environments
 .venv/
 venv/
-.vercel
+
+# Environment variables
+.env.local
 .env*
+
+# Vercel
+.vercel/

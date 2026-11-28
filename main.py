@@ -1,20 +1,28 @@
-"""
-Loan Lens - Main Application Server
-Serves both FastAPI backend and static frontend
-"""
-from fastapi import FastAPI
-from fastapi.responses import FileResponse
-from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
 import os
+import sys
 import joblib
 import pandas as pd
 from pathlib import Path
+from fastapi import FastAPI
+from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+import logging
 
-app = FastAPI(title="Loan Lens API", version="1.0.0")
+# Setup logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Initialize FastAPI app
+app = FastAPI(
+    title="Loan Lens API",
+    description="ML-powered Loan Approval Prediction",
+    version="1.0.0"
+)
+
 BASE_DIR = Path(__file__).parent
 
-# CORS Configuration
+# CORS Middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -23,24 +31,25 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load Model and Scaler
+# Load ML Model
+logger.info("Loading ML model...")
 try:
-    model = joblib.load(str(BASE_DIR / "models" / "logistic_regression_model.pkl"))
-    scaler = joblib.load(str(BASE_DIR / "models" / "scaler.pkl"))
-    print("✓ Model and scaler loaded successfully")
+    model_path = BASE_DIR / "models" / "logistic_regression_model.pkl"
+    scaler_path = BASE_DIR / "models" / "scaler.pkl"
+    model = joblib.load(str(model_path))
+    scaler = joblib.load(str(scaler_path))
+    logger.info("Model loaded successfully")
 except Exception as e:
-    print(f"✗ Error loading model: {e}")
+    logger.error(f"Error loading model: {e}")
     model = None
     scaler = None
 
-# Feature list
 FEATURES = [
     "no_of_dependents", "education", "self_employed", "income_annum",
     "loan_amount", "loan_term", "cibil_score", "residential_assets_value",
     "commercial_assets_value", "luxury_assets_value", "bank_asset_value"
 ]
 
-# Pydantic Schema
 class LoanApplication(BaseModel):
     no_of_dependents: int
     education: str
@@ -54,10 +63,10 @@ class LoanApplication(BaseModel):
     luxury_assets_value: float
     bank_asset_value: float
 
-# Prediction Endpoint
+# API Endpoint
 @app.post("/api")
-def predict_loan(data: LoanApplication):
-    """Predict loan approval"""
+async def predict_loan(data: LoanApplication):
+    """Predict loan approval based on applicant information"""
     try:
         if model is None or scaler is None:
             return {
@@ -66,11 +75,9 @@ def predict_loan(data: LoanApplication):
                 "probabilities": "Model not available"
             }
         
-        # Encode categorical variables
         education_encoded = 1 if data.education == "Graduate" else 0
         self_employed_encoded = 1 if data.self_employed == "Yes" else 0
         
-        # Create DataFrame
         applicant = pd.DataFrame([{
             "no_of_dependents": data.no_of_dependents,
             "education": education_encoded,
@@ -85,17 +92,12 @@ def predict_loan(data: LoanApplication):
             "bank_asset_value": data.bank_asset_value
         }])
         
-        # Ensure feature order
         applicant = applicant[FEATURES]
-        
-        # Scale and predict
         applicant_scaled = scaler.transform(applicant)
         probabilities = model.predict_proba(applicant_scaled)[0]
         
         approval_probability = probabilities[1] * 100
         rejection_probability = probabilities[0] * 100
-        
-        # Probability-based decision
         status = "Approved" if approval_probability > 50 else "Rejected"
         
         return {
@@ -103,9 +105,8 @@ def predict_loan(data: LoanApplication):
             "prediction": status,
             "probabilities": f"Approval Probability: {approval_probability:.2f}%\nRejection Probability: {rejection_probability:.2f}%"
         }
-    
     except Exception as e:
-        print(f"Prediction error: {e}")
+        logger.error(f"Prediction error: {e}")
         return {
             "status": "error",
             "prediction": "Error",
@@ -114,43 +115,52 @@ def predict_loan(data: LoanApplication):
 
 # Health Check
 @app.get("/health")
-def health():
+async def health():
     """Health check endpoint"""
     return {
         "status": "healthy",
-        "message": "Loan Lens API is running",
-        "model_loaded": model is not None and scaler is not None
+        "model_loaded": model is not None,
+        "message": "Loan Lens API is running"
     }
 
 # Serve Frontend
-@app.get("/")
-def root():
+@app.get("/", response_class=HTMLResponse)
+async def root():
     """Serve index.html"""
-    index_path = BASE_DIR / "index.html"
-    if index_path.exists():
-        return FileResponse(str(index_path), media_type="text/html")
-    return {
-        "status": "healthy",
-        "message": "Loan Lens API running - Use /api for predictions"
-    }
+    try:
+        index_path = BASE_DIR / "index.html"
+        if index_path.exists():
+            with open(index_path, "r", encoding="utf-8") as f:
+                return f.read()
+    except Exception as e:
+        logger.error(f"Error reading index.html: {e}")
+    
+    return "<h1>Loan Lens API</h1><p>Use /api for predictions</p>"
 
-# Catch-all for SPA routing
-@app.get("/{full_path:path}")
-def serve_files(full_path: str):
-    """Serve static files or index.html for SPA routing"""
-    # Try to serve the file
-    file_path = BASE_DIR / full_path
-    if file_path.exists() and file_path.is_file():
-        return FileResponse(str(file_path))
+# Catch-all route
+@app.get("/{full_path:path}", response_class=HTMLResponse)
+async def catch_all(full_path: str):
+    """Serve files or return index.html for SPA routing"""
+    try:
+        file_path = BASE_DIR / full_path
+        if file_path.exists() and file_path.is_file():
+            return FileResponse(str(file_path))
+    except Exception as e:
+        logger.debug(f"Error serving {full_path}: {e}")
     
-    # Return index.html for any other routes
-    index_path = BASE_DIR / "index.html"
-    if index_path.exists():
-        return FileResponse(str(index_path), media_type="text/html")
+    # Return index.html for any unmatched routes
+    try:
+        index_path = BASE_DIR / "index.html"
+        if index_path.exists():
+            with open(index_path, "r", encoding="utf-8") as f:
+                return f.read()
+    except Exception as e:
+        logger.error(f"Error reading index.html: {e}")
     
-    return {"error": "Not found"}
+    return "<h1>404 - Not Found</h1>"
 
 if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv("PORT", 8000))
-    uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
+    logger.info(f"Starting server on port {port}")
+    uvicorn.run(app, host="0.0.0.0", port=port)

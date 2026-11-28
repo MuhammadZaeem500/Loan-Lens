@@ -25,3 +25,19 @@ venv/
 # Temporary files and logs
 *.log
 *.tmp
+
+# Backup and documentation files
+*.backup
+*.bak
+BUG_REPORT_AND_FIXES.md
+_BUG_REPORT_AND_FIXES.md
+QUICK_FIX_SUMMARY.md
+_QUICK_FIX_SUMMARY.md
+_README_FIXES.md
+DEPLOYMENT_GUIDE.md
+.env.local
+DEPLOY_TO_RENDER.md
+.gitignore
+FRONTEND_TEST_CASES.md
+.gitignore
+RENDER_DEPLOYMENT.md

@@ -126,19 +126,18 @@ def predict_loan(
 
         probabilities = model.predict_proba(applicant_scaled)[0]
 
-        approval_probability = probabilities[1]
+        approval_probability = probabilities[1] * 100
+        rejection_probability = probabilities[0] * 100
 
 
         # ----------------------------------------------------
         # FORMAT RESULT
+        # Use probability-based decision: approve if approval probability > 50%
         # ----------------------------------------------------
 
-        if prediction == 1:
-            status = "Approved"
-        else:
-            status = "Rejected"
+        status = "Approved" if approval_probability > 50 else "Rejected"
 
-        probability_text = f"{approval_probability * 100:.2f}%"
+        probability_text = f"Approval: {approval_probability:.2f}% | Rejection: {rejection_probability:.2f}%"
 
         return status, probability_text
 

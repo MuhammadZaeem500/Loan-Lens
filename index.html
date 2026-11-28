@@ -5,390 +5,210 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Loan Lens - Loan Approval Prediction System</title>
 
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo+Play:wght@200..1000&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Rubik+Storm&family=Science+Gothic:wght@100..900&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
         theme: {
           extend: {
             fontFamily: {
-              sans: [
-                "system-ui",
-                "-apple-system",
-                "BlinkMacSystemFont",
-                "Segoe UI",
-                "Roboto",
-                "Helvetica",
-                "Arial",
-                "sans-serif",
-              ],
+              cairo: ["Cairo Play", "sans-serif"],
+              montserrat: ["Montserrat", "sans-serif"],
+              alternates: ["Montserrat Alternates", "sans-serif"],
+              sans: ["Montserrat", "sans-serif"],
             },
             colors: {
-              darkBg: "#0b0f19",
-              cardBg: "#111827",
-              inputBg: "#1f2937",
-              brandPurple: "#6366f1",
-              brandPurpleHover: "#4f46e5",
+              darkBg: "#f8fafc",
+              cardBg: "#ffffff",
+              inputBg: "#f1f5f9",
+              accentBlue: "#3b82f6",
+              accentDarkBlue: "#1e40af",
             },
           },
         },
       };
     </script>
+    <style>
+      * { font-family: "Montserrat", sans-serif; }
+      h1, h2, .title { font-family: "Montserrat", sans-serif; font-weight: 600; }
+      .label-tag { font-family: "Montserrat", sans-serif; font-weight: 600; }
+      input, select, button { transition: all 0.2s ease; }
+      input:focus, select:focus { box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); border-color: #3b82f6; }
+      .card-hover { transition: all 0.2s ease; }
+      .card-hover:hover { border-color: #3b82f6; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1); }
+      @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+      .result-box { animation: slideIn 0.3s ease-out; }
+    </style>
   </head>
-  <body
-    class="bg-darkBg text-slate-100 font-sans min-h-screen flex flex-col items-center py-10 px-4 selection:bg-brandPurple selection:text-white"
-  >
+  <body class="bg-darkBg text-slate-800 font-montserrat min-h-screen flex flex-col items-center py-10 px-4">
+    <!-- Gradient background -->
+    <div class="fixed top-0 left-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -z-10"></div>
+    <div class="fixed bottom-0 right-0 w-96 h-96 bg-blue-50/40 rounded-full blur-3xl -z-10"></div>
+    
     <!-- Main Container -->
-    <div class="w-full max-w-5xl space-y-8">
+    <div class="w-full max-w-6xl space-y-10">
       <!-- Header Section -->
-      <header class="text-center space-y-2">
-        <h1
-          class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white"
-        >
-          Loan Lens - Loan Approval Prediction System
+      <header class="text-center space-y-3 mb-2">
+        <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-accentDarkBlue">
+          Loan Lens
         </h1>
-        <p class="text-slate-400 text-sm sm:text-base">
-          Machine Learning based loan eligibility assessment using Logistic
-          Regression
+        <p class="text-lg font-semibold text-accentBlue">
+          Loan Approval Prediction System
         </p>
-        <p class="text-slate-500 text-xs sm:text-sm pt-1">
-          Enter the applicant's personal, financial, and loan information below.
-          The trained model will estimate the probability of loan approval.
+        <p class="text-slate-600 text-sm">
+          ML-Based Loan Eligibility Assessment
+        </p>
+        <p class="text-slate-500 text-xs sm:text-sm pt-1 max-w-2xl mx-auto">
+          Enter your financial details to get an instant loan approval prediction.
         </p>
       </header>
 
       <!-- Form Grid -->
-      <form id="loan-form" class="space-y-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form id="loan-form" class="space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <!-- Left Column: Applicant Information -->
-          <div
-            class="bg-cardBg border border-slate-800 rounded-xl p-6 shadow-xl space-y-5"
-          >
-            <h2
-              class="text-xl font-bold text-white border-b border-slate-800 pb-3"
-            >
-              Applicant Information
-            </h2>
+          <div class="lg:col-span-1 bg-cardBg border border-blue-200 rounded-lg p-6 shadow-sm space-y-5 card-hover">
+            <h2 class="text-xl font-bold text-accentDarkBlue border-b border-blue-100 pb-3">Applicant Information</h2>
 
             <!-- Number of Dependents -->
-            <div class="space-y-1.5">
-              <label
-                class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                >Number of Dependents</label
-              >
-              <input
-                type="number"
-                id="no_of_dependents"
-                value="0"
-                min="0"
-                required
-                class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-              />
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Number of Dependents</label>
+              <input type="number" id="no_of_dependents" value="0" min="0" required class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition" placeholder="0" />
             </div>
 
             <!-- Education -->
-            <div class="space-y-1.5">
-              <label
-                class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                >Education</label
-              >
-              <select
-                id="education"
-                class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-              >
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Education</label>
+              <select id="education" class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition">
                 <option value="Graduate">Graduate</option>
                 <option value="Not Graduate">Not Graduate</option>
               </select>
             </div>
 
             <!-- Self Employed -->
-            <div class="space-y-1.5">
-              <label
-                class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                >Self Employed</label
-              >
-              <select
-                id="self_employed"
-                class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-              >
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Employment Status</label>
+              <select id="self_employed" class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition">
                 <option value="No">No</option>
                 <option value="Yes">Yes</option>
               </select>
             </div>
 
             <!-- Annual Income -->
-            <div class="space-y-1.5">
-              <label
-                class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                >Annual Income</label
-              >
-              <p class="text-xs text-slate-400">
-                Enter annual income using the same monetary unit as the training
-                dataset.
-              </p>
-              <input
-                type="number"
-                id="income_annum"
-                value="0"
-                min="0"
-                required
-                class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-              />
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Annual Income</label>
+              <input type="number" id="income_annum" value="0" min="0" required class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition placeholder-slate-400" placeholder="0" />
             </div>
 
             <!-- CIBIL Score Slider & Input -->
             <div class="space-y-2">
               <div class="flex justify-between items-center">
-                <label
-                  class="text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded border border-purple-800/50"
-                  >CIBIL Score</label
-                >
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">CIBIL Score</label>
                 <div class="flex items-center space-x-2">
-                  <input
-                    type="number"
-                    id="cibil_score_num"
-                    value="650"
-                    min="300"
-                    max="900"
-                    class="w-20 bg-inputBg border border-slate-700 rounded px-2 py-1 text-right text-sm font-semibold text-white focus:outline-none focus:border-brandPurple"
-                  />
-                  <button
-                    type="button"
-                    id="reset-cibil"
-                    class="text-slate-400 hover:text-white transition"
-                    title="Reset"
-                  >
-                    🔄
-                  </button>
+                  <input type="number" id="cibil_score_num" value="650" min="300" max="900" class="w-20 bg-inputBg border border-slate-300 rounded px-2 py-1 text-right text-sm font-semibold text-accentBlue focus:outline-none focus:ring-2 focus:ring-accentBlue/20" />
+                  <button type="button" id="reset-cibil" class="text-slate-500 hover:text-accentBlue transition" title="Reset">↻</button>
                 </div>
               </div>
-              <input
-                type="range"
-                id="cibil_score_range"
-                min="300"
-                max="900"
-                value="650"
-                class="w-full accent-brandPurple bg-slate-700 h-2 rounded-lg cursor-pointer"
-              />
-              <div
-                class="flex justify-between text-xs text-slate-500 font-medium"
-              >
+              <input type="range" id="cibil_score_range" min="300" max="900" value="650" class="w-full accent-accentBlue h-2 rounded-lg cursor-pointer" />
+              <div class="flex justify-between text-xs text-slate-500 font-medium">
                 <span>300</span>
                 <span>900</span>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Loan Information & Asset Information -->
-          <div class="space-y-6">
-            <!-- Loan Information Card -->
-            <div
-              class="bg-cardBg border border-slate-800 rounded-xl p-6 shadow-xl space-y-5"
-            >
-              <h2
-                class="text-xl font-bold text-white border-b border-slate-800 pb-3"
-              >
-                Loan Information
-              </h2>
+          <!-- Middle Column: Loan Information & Asset Information -->
+          <div class="lg:col-span-1 bg-cardBg border border-blue-200 rounded-lg p-6 shadow-sm space-y-5 card-hover">
+            <h2 class="text-xl font-bold text-accentDarkBlue border-b border-blue-100 pb-3">Loan Information</h2>
 
-              <!-- Requested Loan Amount -->
-              <div class="space-y-1.5">
-                <label
-                  class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                  >Requested Loan Amount</label
-                >
-                <input
-                  type="number"
-                  id="loan_amount"
-                  value="0"
-                  min="0"
-                  required
-                  class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-                />
-              </div>
+            <!-- Requested Loan Amount -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Loan Amount</label>
+              <input type="number" id="loan_amount" value="0" min="0" required class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition placeholder-slate-400" placeholder="0" />
+            </div>
 
-              <!-- Loan Term -->
-              <div class="space-y-1.5">
-                <label
-                  class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                  >Loan Term (Years)</label
-                >
-                <input
-                  type="number"
-                  id="loan_term"
-                  value="0"
-                  min="0"
-                  required
-                  class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-                />
-              </div>
+            <!-- Loan Term -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Loan Term (Years)</label>
+              <input type="number" id="loan_term" value="0" min="0" required class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition placeholder-slate-400" placeholder="0" />
             </div>
 
             <!-- Asset Information Card -->
-            <div
-              class="bg-cardBg border border-slate-800 rounded-xl p-6 shadow-xl space-y-5"
-            >
-              <h2
-                class="text-xl font-bold text-white border-b border-slate-800 pb-3"
-              >
-                Asset Information
-              </h2>
+            <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 space-y-4 mt-4">
+              <h3 class="font-semibold text-sm text-accentDarkBlue uppercase tracking-wider border-b border-blue-100 pb-2">Asset Information</h3>
 
-              <!-- Residential Assets Value -->
-              <div class="space-y-1.5">
-                <label
-                  class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                  >Residential Assets Value</label
-                >
-                <input
-                  type="number"
-                  id="residential_assets_value"
-                  value="0"
-                  min="0"
-                  required
-                  class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-                />
+              <!-- Residential Assets -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Residential Assets Value</label>
+                <input type="number" id="residential_assets_value" value="0" min="0" required class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition text-sm" placeholder="0" />
               </div>
 
-              <!-- Commercial Assets Value -->
-              <div class="space-y-1.5">
-                <label
-                  class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                  >Commercial Assets Value</label
-                >
-                <input
-                  type="number"
-                  id="commercial_assets_value"
-                  value="0"
-                  min="0"
-                  required
-                  class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-                />
+              <!-- Commercial Assets -->
+              <div class="space-y-2">
+                <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Commercial Assets Value</label>
+                <input type="number" id="commercial_assets_value" value="0" min="0" required class="w-full bg-white border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition text-sm" placeholder="0" />
               </div>
+            </div>
+          </div>
 
-              <!-- Luxury Assets Value -->
-              <div class="space-y-1.5">
-                <label
-                  class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                  >Luxury Assets Value</label
-                >
-                <input
-                  type="number"
-                  id="luxury_assets_value"
-                  value="0"
-                  min="0"
-                  required
-                  class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-                />
-              </div>
+          <!-- Right Column: Additional Assets -->
+          <div class="lg:col-span-1 bg-cardBg border border-blue-200 rounded-lg p-6 shadow-sm space-y-5 card-hover">
+            <h2 class="text-xl font-bold text-accentDarkBlue border-b border-blue-100 pb-3">Additional Assets</h2>
 
-              <!-- Bank Assets Value -->
-              <div class="space-y-1.5">
-                <label
-                  class="block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded w-fit border border-purple-800/50"
-                  >Bank Assets Value</label
-                >
-                <input
-                  type="number"
-                  id="bank_asset_value"
-                  value="0"
-                  min="0"
-                  required
-                  class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-2.5 text-white focus:outline-none focus:border-brandPurple transition"
-                />
-              </div>
+            <!-- Luxury Assets -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Luxury Assets Value</label>
+              <input type="number" id="luxury_assets_value" value="0" min="0" required class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition placeholder-slate-400" placeholder="0" />
+            </div>
+
+            <!-- Bank Assets -->
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">Bank Assets Value</label>
+              <input type="number" id="bank_asset_value" value="0" min="0" required class="w-full bg-inputBg border border-slate-300 rounded-lg p-2.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-accentBlue/20 transition placeholder-slate-400" placeholder="0" />
             </div>
           </div>
         </div>
 
         <!-- Action Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 pt-2">
-          <button
-            type="submit"
-            id="submit-btn"
-            class="flex-1 bg-brandPurple hover:bg-brandPurpleHover text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2"
-          >
-            <span>Evaluate Application</span>
-          </button>
-          <button
-            type="button"
-            id="clear-btn"
-            class="sm:w-48 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 px-6 rounded-xl border border-slate-700 transition duration-200"
-          >
-            Clear Form
-          </button>
+        <div class="flex flex-col sm:flex-row gap-3 pt-6">
+          <button type="submit" id="submit-btn" class="flex-1 bg-accentBlue hover:bg-accentDarkBlue text-white font-bold py-3 px-6 rounded-lg transition duration-200 uppercase tracking-wider text-sm">Evaluate Application</button>
+          <button type="button" id="clear-btn" class="sm:w-40 bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold py-3 px-6 rounded-lg border border-slate-300 transition duration-200 uppercase tracking-wider text-sm">Clear</button>
         </div>
       </form>
 
       <!-- Prediction Result Section -->
-      <div
-        class="bg-cardBg border border-slate-800 rounded-xl p-6 shadow-xl space-y-4"
-      >
-        <h2 class="text-xl font-bold text-white border-b border-slate-800 pb-3">
-          Prediction Result
-        </h2>
+      <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 shadow-sm space-y-5 mt-6">
+        <h2 class="text-xl font-bold text-accentDarkBlue border-b border-blue-100 pb-3">Prediction Result</h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <!-- Predicted Status Box -->
           <div class="space-y-2">
-            <span
-              class="inline-block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded border border-purple-800/50"
-              >Predicted Loan Status</span
-            >
-            <div
-              id="status-output-box"
-              class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-400 font-medium"
-            >
+            <label class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Loan Status</label>
+            <div id="status-output-box" class="w-full bg-white border border-blue-200 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-500 font-medium text-center result-box">
               Awaiting evaluation...
             </div>
           </div>
 
           <!-- Prediction Probabilities Box -->
           <div class="space-y-2">
-            <span
-              class="inline-block text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-950/60 px-2.5 py-1 rounded border border-purple-800/50"
-              >Prediction Probabilities</span
-            >
-            <div
-              id="probabilities-output-box"
-              class="w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-400 font-medium"
-            >
+            <label class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Probabilities</label>
+            <div id="probabilities-output-box" class="w-full bg-white border border-blue-200 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-500 font-medium text-center result-box">
               Awaiting evaluation...
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Model Information Footer Details -->
-      <div
-        class="text-xs text-slate-400 space-y-3 pt-4 border-t border-slate-800"
-      >
-        <p class="font-bold text-slate-300">Model Information</p>
-        <ul class="list-disc list-inside space-y-1 text-slate-400">
-          <li>Model: Logistic Regression</li>
-          <li>Problem Type: Binary Classification</li>
-          <li>Output Classes: Approved / Rejected</li>
-          <li>Default Classification Threshold: 0.50</li>
-        </ul>
-        <p class="pt-2 text-slate-500 border-l-2 border-slate-600 pl-3">
-          <strong class="text-slate-400">Important:</strong> This application is
-          an educational Machine Learning project. Its predictions should not be
-          used as real financial or lending decisions.
+      <!-- Footer -->
+      <footer class="text-center space-y-3 pt-6 pb-2 border-t border-blue-100 mt-8">
+        <p class="text-sm font-semibold text-slate-600">Loan Lens - Loan Approval Prediction System</p>
+        <p class="text-xs text-slate-500 leading-relaxed max-w-2xl mx-auto">
+          <span class="font-semibold">Disclaimer:</span> This is an educational ML project for demonstration purposes. Predictions should not be used for real financial decisions.
         </p>
-      </div>
-
-      <!-- Footer Copyright Links -->
-      <footer class="text-center text-xs text-slate-500 space-y-2 pt-6 pb-4">
-        <p>
-          Loans Lens - Loan Approval Prediction · Machine Learning
-          Classification Project
-        </p>
-        <div class="flex justify-center items-center space-x-2">
-          <span>Use via API 🚀</span>
-          <span>·</span>
-          <span>Built with Gradio 🎨</span>
-          <span>·</span>
-          <span>Settings ⚙️</span>
-        </div>
       </footer>
     </div>
 
@@ -417,14 +237,10 @@
         document.getElementById("loan-form").reset();
         cibilRange.value = 650;
         cibilNum.value = 650;
-        document.getElementById("status-output-box").innerHTML =
-          "Awaiting evaluation...";
-        document.getElementById("status-output-box").className =
-          "w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-400 font-medium";
-        document.getElementById("probabilities-output-box").innerHTML =
-          "Awaiting evaluation...";
-        document.getElementById("probabilities-output-box").className =
-          "w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-400 font-medium";
+        document.getElementById("status-output-box").innerHTML = "Awaiting evaluation...";
+        document.getElementById("status-output-box").className = "w-full bg-white border border-blue-200 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-500 font-medium text-center";
+        document.getElementById("probabilities-output-box").innerHTML = "Awaiting evaluation...";
+        document.getElementById("probabilities-output-box").className = "w-full bg-white border border-blue-200 rounded-lg p-4 min-h-[60px] flex items-center justify-center text-slate-500 font-medium text-center";
       });
 
       document
@@ -453,23 +269,27 @@
             loanTerm <= 0
           ) {
             statusBox.innerHTML =
-              '<span class="text-amber-400 font-semibold text-sm text-center">Evaluation paused.</span>';
+              '<span class="text-red-600 font-semibold text-sm">Please enter valid values</span>';
             statusBox.className =
-              "w-full bg-amber-950/30 border border-amber-800/50 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
+              "w-full bg-red-50 border border-red-300 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
 
             probBox.innerHTML =
-              '<span class="text-slate-400 text-sm">Please enter valid values greater than 0 for Annual Income, Loan Amount, and Loan Term.</span>';
+              '<span class="text-slate-600 text-sm">Annual Income, Loan Amount, and Term must be greater than 0</span>';
             probBox.className =
-              "w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
+              "w-full bg-white border border-blue-200 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
             return;
           }
 
           submitBtn.disabled = true;
-          submitBtn.textContent = "Evaluating...";
+          submitBtn.innerHTML = "Evaluating...";
           statusBox.innerHTML =
-            '<span class="animate-pulse text-sky-400">Connecting to server and calculating prediction...</span>';
+            '<span class="text-accentBlue animate-pulse">Processing...</span>';
+          statusBox.className =
+            "w-full bg-blue-50 border border-blue-300 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
           probBox.innerHTML =
-            '<span class="animate-pulse text-sky-400">Processing probabilities...</span>';
+            '<span class="text-accentBlue animate-pulse">Calculating...</span>';
+          probBox.className =
+            "w-full bg-blue-50 border border-blue-300 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
 
           const payload = {
             no_of_dependents: parseInt(
@@ -515,19 +335,22 @@
 
             const isApproved =
               data.prediction === "Approved" || data.status === "success";
-            statusBox.innerHTML = `<span class="text-lg font-bold ${isApproved ? "text-green-400" : "text-red-400"}">${data.prediction || "Approved"}</span>`;
-            statusBox.className =
-              "w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
-
-probBox.innerHTML = `<span class="text-sm font-semibold text-slate-200 whitespace-pre-line">${data.probabilities || 'Probability unavailable'}</span>`;            probBox.className =
-              "w-full bg-inputBg border border-slate-700/80 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
+            if (isApproved) {
+              statusBox.innerHTML = `<span class="text-lg font-bold text-green-700">APPROVED</span>`;
+              statusBox.className = "w-full bg-green-50 border border-green-300 rounded-lg p-4 min-h-[60px] flex items-center justify-center result-box";
+            } else {
+              statusBox.innerHTML = `<span class="text-lg font-bold text-red-700">REJECTED</span>`;
+              statusBox.className = "w-full bg-red-50 border border-red-300 rounded-lg p-4 min-h-[60px] flex items-center justify-center result-box";
+            }
+            probBox.innerHTML = `<span class="text-sm font-medium text-slate-700 whitespace-pre-line text-center">${data.probabilities || "N/A"}</span>`;
+            probBox.className = "w-full bg-white border border-blue-200 rounded-lg p-4 min-h-[60px] flex items-center justify-center result-box";
           } catch (error) {
             console.error("API Error:", error);
             statusBox.innerHTML =
-              '<span class="text-red-400 text-sm">Failed to connect to backend server. Make sure Render is awake.</span>';
+              '<span class="text-red-700 font-semibold">Error</span>';
             statusBox.className =
-              "w-full bg-inputBg border border-red-900/50 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
-            probBox.innerHTML = '<span class="text-slate-500">N/A</span>';
+              "w-full bg-red-50 border border-red-300 rounded-lg p-4 min-h-[60px] flex items-center justify-center";
+            probBox.innerHTML = '<span class="text-slate-600 text-sm">Unable to connect to server</span>';
           } finally {
             submitBtn.disabled = false;
             submitBtn.textContent = "Evaluate Application";

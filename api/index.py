@@ -1,11 +1,11 @@
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
-import os
-import sys
+from pathlib import Path
 import joblib
 import pandas as pd
-from pathlib import Path
 
 # ============================================================
 # ENVIRONMENT SETUP
@@ -13,13 +13,14 @@ from pathlib import Path
 
 app = FastAPI()
 
-# Get the base directory (project root)
-BASE_DIR = Path(__file__).parent.parent
+# Get the project root directory
+BASE_DIR = Path(__file__).resolve().parent.parent
 
-# CORS Configuration - Add your Render deployment URL here
+# CORS Configuration
 origins = [
     "https://loan-lens-sage.vercel.app",
-    "https://loan-lens-0jbw.onrender.com",  # Add your Render URL
+    "https://loan-lens-vkb3.onrender.com",
+    "https://loan-lens-0jbw.onrender.com",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:5500",
@@ -42,21 +43,27 @@ app.add_middleware(
 try:
     model_path = BASE_DIR / "models" / "logistic_regression_model.pkl"
     scaler_path = BASE_DIR / "models" / "scaler.pkl"
-    
+
     if not model_path.exists():
         raise FileNotFoundError(f"Model not found at {model_path}")
+
     if not scaler_path.exists():
         raise FileNotFoundError(f"Scaler not found at {scaler_path}")
-    
+
     model = joblib.load(str(model_path))
     scaler = joblib.load(str(scaler_path))
+
     print("✓ Model and scaler loaded successfully")
+
 except Exception as e:
     print(f"✗ Error loading model: {e}")
     model = None
     scaler = None
 
-# Feature list from config
+# ============================================================
+# FEATURE LIST
+# ============================================================
+
 FEATURES = [
     "no_of_dependents",
     "education",
@@ -89,17 +96,34 @@ class LoanApplication(BaseModel):
     bank_asset_value: float
 
 # ============================================================
+# FRONTEND ROUTE
+# ============================================================
+
+@app.get("/", include_in_schema=False)
+def serve_frontend():
+    index_path = BASE_DIR / "index.html"
+
+    if not index_path.exists():
+        return {
+            "status": "error",
+            "message": "Frontend index.html not found"
+        }
+
+    return FileResponse(index_path)
+
+# ============================================================
 # PREDICTION ENDPOINT
 # ============================================================
 
-@app.post("/api")
+@app.post("/api/predict")
 def predict_loan(data: LoanApplication):
     """
-    Predict loan approval based on applicant information
+    Predict loan approval based on applicant information.
     """
+
     try:
         print("Received prediction request:", data.dict())
-        
+
         # Check if model is loaded
         if model is None or scaler is None:
             return {
@@ -107,12 +131,17 @@ def predict_loan(data: LoanApplication):
                 "prediction": "Error",
                 "probabilities": "Model not available"
             }
-        
+
         # Encode categorical variables
-        education_encoded = 1 if data.education == "Graduate" else 0
-        self_employed_encoded = 1 if data.self_employed == "Yes" else 0
-        
-        # Create DataFrame
+        education_encoded = (
+            1 if data.education == "Graduate" else 0
+        )
+
+        self_employed_encoded = (
+            1 if data.self_employed == "Yes" else 0
+        )
+
+        # Create applicant DataFrame
         applicant = pd.DataFrame([{
             "no_of_dependents": data.no_of_dependents,
             "education": education_encoded,
@@ -126,29 +155,39 @@ def predict_loan(data: LoanApplication):
             "luxury_assets_value": data.luxury_assets_value,
             "bank_asset_value": data.bank_asset_value
         }])
-        
-        # Ensure feature order
+
+        # Ensure correct feature order
         applicant = applicant[FEATURES]
-        
-        # Scale and predict
+
+        # Scale input data
         applicant_scaled = scaler.transform(applicant)
+
+        # Make prediction
         prediction = model.predict(applicant_scaled)[0]
         probabilities = model.predict_proba(applicant_scaled)[0]
-        
+
         approval_probability = probabilities[1] * 100
         rejection_probability = probabilities[0] * 100
-        
-        # Use probability-based decision: approve if approval probability > 50%
-        status = "Approved" if approval_probability > 50 else "Rejected"
-        
+
+        # Determine final status
+        status = (
+            "Approved"
+            if approval_probability > 50
+            else "Rejected"
+        )
+
         return {
             "status": "success",
             "prediction": status,
-            "probabilities": f"Approval Probability: {approval_probability:.2f}%\nRejection Probability: {rejection_probability:.2f}%"
+            "probabilities": (
+                f"Approval Probability: {approval_probability:.2f}%\n"
+                f"Rejection Probability: {rejection_probability:.2f}%"
+            )
         }
-    
+
     except Exception as e:
         print(f"Prediction error: {e}")
+
         return {
             "status": "error",
             "prediction": "Error",
@@ -156,23 +195,18 @@ def predict_loan(data: LoanApplication):
         }
 
 # ============================================================
-# HEALTH CHECK ENDPOINT
+# HEALTH CHECK ENDPOINTS
 # ============================================================
 
-@app.get("/")
-def health_check():
+@app.get("/health")
+def health():
     """
-    Health check endpoint for Render
+    Check API and model status.
     """
+
     return {
         "status": "healthy",
         "message": "Loan Lens API is running",
         "model_loaded": model is not None and scaler is not None
     }
 
-@app.get("/health")
-def health():
-    """
-    Alternative health check endpoint
-    """
-    return {"status": "ok"}

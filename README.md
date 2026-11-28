@@ -196,30 +196,48 @@ The application consists of:
 
 The application provides an intuitive form-based interface:
 
-```
-┌─────────────────────────────────────┐
-│      Loan Lens Application          │
-│   ML-Powered Loan Approval System   │
-├─────────────────────────────────────┤
-│  Number of Dependents: [__]         │
-│  Education: [Graduate ▼]            │
-│  Self Employed: [No ▼]              │
-│  Annual Income: [________]          │
-│  Loan Amount: [________]            │
-│  Loan Term: [__]                    │
-│  CIBIL Score: [___]                 │
-│  Residential Assets: [________]     │
-│  Commercial Assets: [________]      │
-│  Luxury Assets: [________]          │
-│  Bank Assets: [________]            │
-│                                     │
-│  [     Predict Loan Status    ]    │
-├─────────────────────────────────────┤
-│  Status: Approved ✓                 │
-│  Approval Probability: 85.42%       │
-│  Rejection Probability: 14.58%      │
-└─────────────────────────────────────┘
-```
+**Main Application Form:**
+
+![Loan Lens Application UI](images/application-ui.png)
+
+The form includes:
+- 11 input fields for applicant information
+- Professional blue and white design
+- Real-time form validation
+- Clear submission button
+- Responsive layout for all devices
+
+### Prediction Results
+
+**Approved Loan Application:**
+
+![Approved Prediction Result](images/approved-prediction.png)
+
+When an application is approved:
+- Status displays "Approved" with a checkmark
+- Shows approval probability (usually 50%+)
+- Displays rejection probability
+- Clear visual feedback to the user
+
+**Rejected Loan Application:**
+
+![Rejected Prediction Result](images/rejected-prediction.png)
+
+When an application is rejected:
+- Status displays "Rejected" 
+- Shows approval probability (usually below 50%)
+- Displays rejection probability
+- Clear visual feedback to the user
+
+### Key Design Features
+
+- Professional blue and white color scheme
+- Large, readable fonts
+- Clear status indicators
+- Percentage-based probability display
+- Mobile-responsive layout
+- Loading states during prediction
+- Error messages for invalid inputs
 
 ## Project Structure
 

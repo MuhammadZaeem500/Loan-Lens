@@ -59,6 +59,7 @@ env/
 
 # ==========================================
 # Documentation and deployment notes
+# (Useful documentation should be tracked)
 # ==========================================
 BUG_REPORT_AND_FIXES.md
 _BUG_REPORT_AND_FIXES.md
@@ -66,10 +67,6 @@ QUICK_FIX_SUMMARY.md
 _QUICK_FIX_SUMMARY.md
 _README_FIXES.md
 DEPLOYMENT_GUIDE.md
-FRONTEND_TEST_CASES.md
-DEPLOY_TO_RENDER.md
-RENDER_DEPLOYMENT.md
-DEPLOYMENT_FIX.md
 
 
 # Virtual Environments

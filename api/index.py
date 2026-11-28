@@ -19,8 +19,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # CORS Configuration
 origins = [
     "https://loan-lens-sage.vercel.app",
-    "https://loan-lens-vkb3.onrender.com",
     "https://loan-lens-0jbw.onrender.com",
+    "https://loan-lens-vkb3.onrender.com"
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:5500",

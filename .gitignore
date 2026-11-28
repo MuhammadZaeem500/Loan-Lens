@@ -70,3 +70,18 @@ FRONTEND_TEST_CASES.md
 DEPLOY_TO_RENDER.md
 RENDER_DEPLOYMENT.md
 DEPLOYMENT_FIX.md
+
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# macOS Metadata & System Files
+.DS_Store
+._*

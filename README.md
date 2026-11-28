@@ -1,11 +1,22 @@
-# Loan Lens — Loan Approval Prediction
+## Loan Lens Application
 
-Loan Lens is an end-to-end Machine Learning project that predicts whether
-a loan application is likely to be approved or rejected.
+The trained Machine Learning model is integrated into a web application using FastAPI as the backend and HTML, CSS, and JavaScript for the frontend.
 
-The project uses Logistic Regression and provides an interactive Gradio
-application where users can enter applicant information and receive a
-predicted loan status and approval probability.
+The application accepts:
+
+- Applicant information
+- Education
+- Employment information
+- Annual income
+- Requested loan amount
+- Loan term
+- CIBIL score
+- Asset information
+
+It returns:
+
+- Predicted loan status
+- Approval probability
 
 ## Project Overview
 
@@ -86,14 +97,14 @@ relationships in the dataset.
 
 ### Loan Approval Distribution
 
-![Loan Approval Distribution](images/loan-approval-distribution)
+![Loan Approval Distribution](images/loan-approval-distribution.png)
 
 The dataset contains both approved and rejected applications, with more
 approved applications than rejected applications.
 
 ### CIBIL Score and Loan Approval
 
-![CIBIL Score vs Loan Approval](images/cibil-score-vs-loan-approval)
+![CIBIL Score vs Loan Approval](images/cibil-score-vs-loan-approval.png)
 
 CIBIL score showed the strongest relationship with loan approval.
 Its correlation with loan status was approximately 0.77.
@@ -103,7 +114,7 @@ applicants.
 
 ### Annual Income and Loan Approval
 
-![Annual Income vs Loan Approval](images/annual-income-vs-loan-approval)
+![Annual Income vs Loan Approval](images/annual-income-vs-loan-approval.png)
 
 Annual income showed very little direct linear relationship with loan
 approval in this dataset.
@@ -165,30 +176,45 @@ It returns:
 
 ### Application Interface
 
-![Loan Lens Application](images/application-ui)
+![Loan Lens Application](images/application-ui.png)
 
 ### Approved Prediction Example
 
-![Approved Prediction](images/approved-prediction)
+![Approved Prediction](images/approved-prediction.png)
 
 ### Rejected Prediction Example
 
-![Rejected Prediction](images/rejected-prediction)
+![Rejected Prediction](images/rejected-prediction.png)
 
 ## Project Structure
 
-    Loan-Lens/
-    ├── app.py
-    ├── README.md
-    ├── requirements.txt
-    ├── data/
-    │   └── LoanLens.csv
-    ├── images/
-    ├── models/
-    │   ├── logistic_regression_model.pkl
-    │   └── scaler.pkl
-    └── notebooks/
-        └── LoanLens.ipynb
+  Loan-Lens/
+├── api/
+│   └── index.py
+├── data/
+│   └── LoanLens.csv
+├── images/
+│   ├── application-ui.png
+│   ├── approved-prediction.png
+│   ├── rejected-prediction.png
+│   ├── prediction-test-case.png
+│   ├── annual-income-vs-loan-approval.png
+│   ├── cibil-score-vs-loan-approval.png
+│   └── loan-approval-distribution.png
+├── models/
+│   ├── logistic_regression_model.pkl
+│   └── scaler.pkl
+├── notebooks/
+│   └── LoanLens.ipynb
+├── config.py
+├── index.html
+├── main.py
+├── Procfile
+├── render.yaml
+├── requirements.txt
+├── .gitignore
+├── .python-version
+└── README.md
 
 ## Technologies Used
 
@@ -200,40 +226,73 @@ It returns:
 - Scikit-learn
 - Logistic Regression
 - StandardScaler
-- Gradio
+- FastAPI
+- Uvicorn
+- HTML
+- CSS
+- JavaScript
 - Google Colab
 - Git
 - GitHub
+- Render
 
 ## Running the Project Locally
 
 Clone the repository:
 
-    git clone https://github.com/MuhammadZaeem500/Loan-Lens.git
+```bash
+git clone https://github.com/MuhammadZaeem500/Loan-Lens.git
+```
 
-Move into the project:
+Move into the project directory:
 
-    cd Loan-Lens
+```bash
+cd Loan-Lens
+```
 
 Create a virtual environment:
 
-    python3 -m venv .venv
+```bash
+python3 -m venv .venv
+```
 
-Activate it on macOS/Linux:
+Activate the environment on macOS/Linux:
 
-    source .venv/bin/activate
+```bash
+source .venv/bin/activate
+```
 
 Install the required packages:
 
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
-Run the application:
+Start the FastAPI application:
 
-    python app.py
+```bash
+uvicorn api.index:app --reload
+```
 
-The application will normally become available at:
+Open the application in your browser:
 
-    http://127.0.0.1:7860
+```text
+http://127.0.0.1:8000
+```
+
+### API Documentation
+
+FastAPI automatically provides interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Health Check
+
+```text
+http://127.0.0.1:8000/health
+```
 
 ## Limitations
 
@@ -265,7 +324,7 @@ Future versions could include:
 
 ## Live Demo
 
-https://loan-lens-sage.vercel.app/
+https://loan-lens-vkb3.onrender.com/
 
 ## Disclaimer
 

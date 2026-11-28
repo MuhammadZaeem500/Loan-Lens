@@ -1,22 +1,32 @@
-## Loan Lens Application
+## 🚀 Loan Lens Application
 
-The trained Machine Learning model is integrated into a web application using FastAPI as the backend and HTML, CSS, and JavaScript for the frontend.
+The trained Machine Learning model is integrated into a full-stack web application using **FastAPI** as the backend and **HTML, CSS, and JavaScript** for the frontend. The application is deployed on **Render** for production use.
 
-The application accepts:
+### ✨ Latest Updates (November 2026)
 
-- Applicant information
-- Education
-- Employment information
+- ✅ **FastAPI-only deployment** - Removed Gradio framework
+- ✅ **Fixed deployment issues** - Resolved internal server errors
+- ✅ **Production-ready** - Using Gunicorn + Uvicorn for Render
+- ✅ **Professional UI** - Blue & white responsive design
+- ✅ **Pinned dependencies** - Stable and compatible versions
+- ✅ **Full documentation** - Comprehensive deployment guides
+
+### Application Features
+
+**Input:**
+- Number of dependents
+- Education level (Graduate/Non-Graduate)
+- Employment status (Self-employed/Not self-employed)
 - Annual income
 - Requested loan amount
 - Loan term
 - CIBIL score
-- Asset information
+- Asset values (residential, commercial, luxury, bank)
 
-It returns:
-
-- Predicted loan status
-- Approval probability
+**Output:**
+- Loan approval status (Approved/Rejected)
+- Approval probability (percentage)
+- Rejection probability (percentage)
 
 ## Project Overview
 
@@ -153,145 +163,251 @@ The trained model was evaluated using:
 | F1 Score | 0.90 |
 | ROC-AUC | 0.93 |
 
-## Loan Lens Application
+## Application Architecture
 
-The trained model was integrated into an interactive application using
-Gradio.
+The application consists of:
 
-The application accepts:
+### Backend (FastAPI)
+- **Framework:** FastAPI with Uvicorn ASGI server
+- **ML Model:** Logistic Regression with StandardScaler preprocessing
+- **API Endpoints:**
+  - `GET /` - Serves the HTML frontend
+  - `POST /api` - Accepts loan applications and returns predictions
+  - `GET /health` - Health check endpoint
+  - `GET /docs` - Interactive API documentation (Swagger UI)
+  - `GET /{path}` - Catch-all for SPA routing
 
-- Applicant information
-- Education
-- Employment information
-- Annual income
-- Requested loan amount
-- Loan term
-- CIBIL score
-- Asset information
+### Frontend
+- **Framework:** HTML5 + CSS3 + Vanilla JavaScript
+- **Design:** Professional blue & white responsive layout
+- **Features:**
+  - Form validation for all inputs
+  - Real-time form handling
+  - Loading states during predictions
+  - Clear display of approval status and probabilities
+  - Responsive design for mobile and desktop
 
-It returns:
-
-- Predicted loan status
-- Approval probability
+### Deployment
+- **Platform:** Render (Free tier)
+- **Server:** Gunicorn with Uvicorn workers
+- **Configuration:** render.yaml and Procfile
 
 ### Application Interface
 
-![Loan Lens Application](images/application-ui.png)
+The application provides an intuitive form-based interface:
 
-### Approved Prediction Example
-
-![Approved Prediction](images/approved-prediction.png)
-
-### Rejected Prediction Example
-
-![Rejected Prediction](images/rejected-prediction.png)
+```
+┌─────────────────────────────────────┐
+│      Loan Lens Application          │
+│   ML-Powered Loan Approval System   │
+├─────────────────────────────────────┤
+│  Number of Dependents: [__]         │
+│  Education: [Graduate ▼]            │
+│  Self Employed: [No ▼]              │
+│  Annual Income: [________]          │
+│  Loan Amount: [________]            │
+│  Loan Term: [__]                    │
+│  CIBIL Score: [___]                 │
+│  Residential Assets: [________]     │
+│  Commercial Assets: [________]      │
+│  Luxury Assets: [________]          │
+│  Bank Assets: [________]            │
+│                                     │
+│  [     Predict Loan Status    ]    │
+├─────────────────────────────────────┤
+│  Status: Approved ✓                 │
+│  Approval Probability: 85.42%       │
+│  Rejection Probability: 14.58%      │
+└─────────────────────────────────────┘
+```
 
 ## Project Structure
 
-  Loan-Lens/
+```
+Loan-Lens/
 ├── api/
-│   └── index.py
+│   └── index.py                              # API utilities (optional)
 ├── data/
-│   └── LoanLens.csv
+│   └── LoanLens.csv                          # Original dataset (4,269 records)
 ├── images/
-│   ├── application-ui.png
-│   ├── approved-prediction.png
-│   ├── rejected-prediction.png
-│   ├── prediction-test-case.png
-│   ├── annual-income-vs-loan-approval.png
+│   ├── loan-approval-distribution.png
 │   ├── cibil-score-vs-loan-approval.png
-│   └── loan-approval-distribution.png
+│   ├── annual-income-vs-loan-approval.png
+│   └── ...
 ├── models/
-│   ├── logistic_regression_model.pkl
-│   └── scaler.pkl
+│   ├── logistic_regression_model.pkl         # Trained ML model
+│   └── scaler.pkl                            # StandardScaler for feature normalization
 ├── notebooks/
-│   └── LoanLens.ipynb
-├── config.py
-├── index.html
-├── main.py
-├── Procfile
-├── render.yaml
-├── requirements.txt
-├── .gitignore
-├── .python-version
-└── README.md
+│   └── LoanLens.ipynb                        # Jupyter notebook with full ML pipeline
+│
+├── main.py                                   # FastAPI application (PRIMARY)
+├── index.html                                # HTML frontend
+├── config.py                                 # Configuration
+├── requirements.txt                          # Dependencies (FastAPI, Uvicorn, scikit-learn, etc.)
+├── Procfile                                  # Render production configuration
+├── render.yaml                               # Render service definition
+├── .gitignore                                # Git ignore rules
+├── .python-version                           # Python version specification
+├── DEPLOYMENT_FIX.md                         # Deployment troubleshooting guide
+├── DEPLOY_TO_RENDER.md                       # Deployment instructions
+├── RENDER_DEPLOYMENT.md                      # Detailed deployment guide
+├── FRONTEND_TEST_CASES.md                    # Frontend test scenarios
+└── README.md                                 # This file
+```
+
+**Key Files:**
+- **main.py** - FastAPI server that handles both frontend and API requests
+- **index.html** - Professional responsive HTML interface
+- **requirements.txt** - Python dependencies (no Gradio, FastAPI-only)
+- **models/** - Pre-trained ML model and scaler pickle files
 
 ## Technologies Used
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Logistic Regression
-- StandardScaler
-- FastAPI
-- Uvicorn
-- HTML
-- CSS
-- JavaScript
-- Google Colab
-- Git
-- GitHub
-- Render
+### Data Science & Machine Learning
+- **Python 3.12+**
+- **Pandas** - Data manipulation and analysis
+- **NumPy** - Numerical computing
+- **Matplotlib** - Data visualization
+- **Seaborn** - Statistical data visualization
+- **Scikit-learn** - Machine learning
+  - Logistic Regression classifier
+  - StandardScaler for feature normalization
+  - Train-test split, model evaluation metrics
+
+### Backend
+- **FastAPI** - Modern Python web framework
+- **Uvicorn** - ASGI server
+- **Gunicorn** - Production-grade WSGI HTTP Server
+- **Pydantic** - Data validation using Python type annotations
+- **Joblib** - Model and scaler persistence
+
+### Frontend
+- **HTML5** - Markup
+- **CSS3** - Styling with responsive design
+- **Vanilla JavaScript** - Client-side logic
+- **TailwindCSS** - Utility-first CSS framework
+- **Google Fonts** - Typography
+
+### DevOps & Deployment
+- **Git** - Version control
+- **GitHub** - Repository hosting
+- **Render** - Cloud platform (Free tier)
+- **Docker** - Containerization (via Render)
+- **pip** - Python package manager
+
+### Development Tools
+- **Google Colab** - ML development and experimentation
+- **Jupyter Notebook** - Interactive data exploration
+- **Python virtual environments** - Dependency isolation
 
 ## Running the Project Locally
 
-Clone the repository:
+### Prerequisites
+- Python 3.12 or higher
+- Git
+- pip (usually comes with Python)
 
+### Setup Instructions
+
+**1. Clone the repository:**
 ```bash
 git clone https://github.com/MuhammadZaeem500/Loan-Lens.git
-```
-
-Move into the project directory:
-
-```bash
 cd Loan-Lens
 ```
 
-Create a virtual environment:
-
+**2. Create a virtual environment:**
 ```bash
 python3 -m venv .venv
 ```
 
-Activate the environment on macOS/Linux:
+**3. Activate the virtual environment:**
 
+On macOS/Linux:
 ```bash
 source .venv/bin/activate
 ```
 
-Install the required packages:
+On Windows:
+```bash
+.venv\Scripts\activate
+```
 
+**4. Install dependencies:**
 ```bash
 pip install -r requirements.txt
 ```
 
-Start the FastAPI application:
-
+**5. Start the FastAPI application:**
 ```bash
-uvicorn api.index:app --reload
+python main.py
 ```
 
-Open the application in your browser:
+Or with auto-reload for development:
+```bash
+uvicorn main:app --reload
+```
 
-```text
+**6. Open in your browser:**
+```
 http://127.0.0.1:8000
 ```
 
 ### API Documentation
 
-FastAPI automatically provides interactive API documentation:
-
-```text
+FastAPI provides interactive Swagger UI documentation:
+```
 http://127.0.0.1:8000/docs
 ```
 
-### Health Check
+Also available as ReDoc:
+```
+http://127.0.0.1:8000/redoc
+```
 
-```text
-http://127.0.0.1:8000/health
+### Health Check Endpoint
+
+Check if the API is running:
+```bash
+curl http://127.0.0.1:8000/health
+```
+
+Expected response:
+```json
+{
+  "status": "healthy",
+  "model_loaded": true,
+  "message": "Loan Lens API is running"
+}
+```
+
+### Testing the Prediction API
+
+**Example request:**
+```bash
+curl -X POST http://127.0.0.1:8000/api \
+  -H "Content-Type: application/json" \
+  -d '{
+    "no_of_dependents": 1,
+    "education": "Graduate",
+    "self_employed": "No",
+    "income_annum": 5000000,
+    "cibil_score": 800,
+    "loan_amount": 2000000,
+    "loan_term": 10,
+    "residential_assets_value": 1000000,
+    "commercial_assets_value": 500000,
+    "luxury_assets_value": 400000,
+    "bank_asset_value": 2000000
+  }'
+```
+
+**Example response:**
+```json
+{
+  "status": "success",
+  "prediction": "Approved",
+  "probabilities": "Approval Probability: 85.42%\nRejection Probability: 14.58%"
+}
 ```
 
 ## Limitations
@@ -322,13 +438,67 @@ Future versions could include:
 - API development
 - Model monitoring
 
+## Deploying to Render
+
+The application is configured for one-click deployment on Render.
+
+### Quick Deploy
+
+1. **Push to GitHub:**
+```bash
+git add .
+git commit -m "Deploy full-stack Loan Lens on Render"
+git push origin main
+```
+
+2. **Deploy on Render:**
+   - Go to [render.com](https://render.com)
+   - Connect your GitHub repository
+   - Select the `Loan-Lens` repository
+   - Render will auto-detect `render.yaml` configuration
+   - Click "Deploy"
+
+### Configuration Files
+
+**Procfile** - Specifies how to run the application:
+```
+web: gunicorn -w 4 -k uvicorn.workers.UvicornWorker -b 0.0.0.0:$PORT main:app
+```
+
+**render.yaml** - Render service definition:
+```yaml
+services:
+  - type: web
+    name: loan-lens
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+```
+
+For detailed deployment instructions, see [DEPLOY_TO_RENDER.md](DEPLOY_TO_RENDER.md)
+
 ## Live Demo
 
-https://loan-lens-vkb3.onrender.com/
+🚀 **https://loan-lens-vkb3.onrender.com/**
+
+The application is live and ready to use!
+
+### Testing the Live Application
+
+1. **Frontend:** Open the URL in your browser
+2. **Health Check:** `https://loan-lens-vkb3.onrender.com/health`
+3. **API Docs:** `https://loan-lens-vkb3.onrender.com/docs`
 
 ## Disclaimer
 
-Loan Lens was developed for educational and portfolio purposes.
+Loan Lens was developed for **educational and portfolio purposes**.
 
-The predictions produced by this application should not be used to make
-real financial or lending decisions.
+**⚠️ Important:** The predictions produced by this application should **NOT** be used to make real financial or lending decisions. This is a demonstration of ML concepts and should not be relied upon for actual loan approval processes.
+
+## Related Documentation
+
+- [DEPLOY_TO_RENDER.md](DEPLOY_TO_RENDER.md) - Quick 5-minute deployment guide
+- [RENDER_DEPLOYMENT.md](RENDER_DEPLOYMENT.md) - Detailed deployment guide
+- [DEPLOYMENT_FIX.md](DEPLOYMENT_FIX.md) - Troubleshooting and fixes
+- [FRONTEND_TEST_CASES.md](FRONTEND_TEST_CASES.md) - Test scenarios

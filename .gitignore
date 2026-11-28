@@ -1,21 +1,27 @@
-# Python
+# Python cache files
 __pycache__/
-*.pyc
-
-# Jupyter Notebook
-.ipynb_checkpoints/
-
-# macOS files
-.DS_Store
-._*
+*.py[cod]
+*.pyo
 
 # Virtual environments
 .venv/
 venv/
 
-# Environment variables
-.env.local
-.env*
+# Jupyter Notebook temporary files
+.ipynb_checkpoints/
 
-# Vercel
+# macOS metadata files
+.DS_Store
+._*
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Vercel deployment cache
 .vercel/
+
+# Temporary files and logs
+*.log
+*.tmp
